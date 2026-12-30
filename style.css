@@ -15,7 +15,8 @@
 html{
     /*cursor type*/
     /*cursor: none;*/
-    background: linear-gradient(rgba(194,227,231,1.0), rgba(236, 206, 183, 1.0));
+    --page-gradient: linear-gradient(rgba(194,227,231,1.0), rgba(236, 206, 183, 1.0));
+    background: var(--page-gradient);
     /*background-image: linear-gradient(rgba(249,244,227,1.0), rgba(223, 241, 253, 1.0));*/
     background-attachment: fixed;
 }
@@ -32,14 +33,16 @@ body{
     min-height: 100vh;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
+html.homepage {
+    overscroll-behavior-y: none;
+}
+.homepage body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--page-gradient);
+    pointer-events: none;
 }
 .circle { /*cursor animation*/
     position: absolute;
